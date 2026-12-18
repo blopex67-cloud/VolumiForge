@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>VolumiForge</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+
+    <!-- Top HUD bar -->
+    <header class="hud-top">
+      <div class="brand">
+        <span class="logo">VF</span>
+        <span class="title">VolumiForge</span>
+      </div>
+      <div class="mode-tabs" id="modeTabs">
+        <button class="tab active" data-mode="move">Mover</button>
+        <button class="tab" data-mode="rotate">Rotar</button>
+        <button class="tab" data-mode="scale">Escalar</button>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnUndo" title="Deshacer">↶</button>
+        <button class="icon-btn" id="btnRedo" title="Rehacer">↷</button>
+        <button class="icon-btn" id="btnExport" title="Exportar GLB">⬇</button>
+      </div>
+    </header>
+
+    <!-- Left toolbar: primitives + tools -->
+    <aside class="hud-left">
+      <div class="tool-group">
+        <span class="group-label">Crear</span>
+        <button class="tool" data-prim="box" title="Cubo">▢</button>
+        <button class="tool" data-prim="sphere" title="Esfera">●</button>
+        <button class="tool" data-prim="cylinder" title="Cilindro">⧉</button>
+        <button class="tool" data-prim="cone" title="Cono">▲</button>
+        <button class="tool" data-prim="torus" title="Toro">◎</button>
+        <button class="tool" data-prim="plane" title="Plano">▭</button>
+        <button class="tool" data-prim="icosahedron" title="Icosaedro">◆</button>
+      </div>
+      <div class="tool-group">
+        <span class="group-label">Editar</span>
+        <button class="tool" id="btnDuplicate" title="Duplicar">⧉+</button>
+        <button class="tool danger" id="btnDelete" title="Borrar">✕</button>
+        <button class="tool" id="btnSnap" title="Snap grilla">#</button>
+        <button class="tool" id="btnWire" title="Wireframe">⬚</button>
+      </div>
+    </aside>
+
+    <!-- Right panel: properties -->
+    <aside class="hud-right" id="propsPanel">
+      <div class="panel-header">Propiedades</div>
+      <div class="panel-body" id="propsBody">
+        <p class="hint">Toca un objeto para editarlo</p>
+      </div>
+      <div class="panel-header">Jerarquía</div>
+      <div class="hierarchy" id="hierarchy"></div>
+    </aside>
+
+    <!-- Axis strip -->
+    <div class="axis-strip" id="axisStrip">
+      <button class="axis x active" data-axis="x">X</button>
+      <button class="axis y active" data-axis="y">Y</button>
+      <button class="axis z active" data-axis="z">Z</button>
+      <button class="axis all" data-axis="all">XYZ</button>
+    </div>
+
+    <!-- Bottom status -->
+    <footer class="hud-bottom">
+      <span id="statusText">Listo · 1 dedo órbita · 2 dedos pan/zoom · toca para seleccionar</span>
+      <span id="fpsText">-- fps</span>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -32,13 +32,19 @@ jobs:
         run: npm run build
       - name: Install Cordova CLI
         run: npm install -g cordova@12.0.0
-      - name: Prepare Cordova Android project
-        run: cordova platform add android@13.0.0
+      - name: Create Cordova app and prepare Android
+        run: |
+          cordova create cordova-app com.zapia.volumiforge VolumiForge
+          cp config.xml cordova-app/config.xml
+          cp -R www/. cordova-app/www/
+          cd cordova-app
+          cordova platform add android@13.0.0
       - name: Build debug APK
+        working-directory: cordova-app
         run: cordova build android --debug
       - uses: actions/upload-artifact@v4
         with:
           name: VolumiForge-debug-apk
-          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          path: cordova-app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

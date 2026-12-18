@@ -1,0 +1,9 @@
+node_modules/
+www/
+platforms/
+plugins/
+.DS_Store
+dist/
+*.log
+.idea/
+.vscode/
